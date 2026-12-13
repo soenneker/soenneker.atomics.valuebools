@@ -42,7 +42,7 @@ public struct ValueAtomicBool
     /// <see langword="true"/> if the current value is true; otherwise <see langword="false"/>.
     /// </returns>
     [MethodImpl(MethodImplOptions.AggressiveInlining)]
-    public bool Read() => Unsafe.BitCast<byte, bool>(Volatile.Read(ref _value));
+    public readonly bool Read() => Unsafe.BitCast<byte, bool>(Volatile.Read(in _value));
 
     /// <summary>
     /// Writes a new value to the atomic boolean.
@@ -108,7 +108,7 @@ public struct ValueAtomicBool
     public bool Value
     {
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
-        get => Read();
+        readonly get => Read();
 
         [MethodImpl(MethodImplOptions.AggressiveInlining)]
         set => Write(value);
@@ -147,5 +147,5 @@ public struct ValueAtomicBool
     /// <summary>
     /// Returns a string representation of the current value.
     /// </summary>
-    public override string ToString() => Read() ? "true" : "false";
+    public override readonly string ToString() => Read() ? "true" : "false";
 }
